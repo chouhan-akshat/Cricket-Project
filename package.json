@@ -1,0 +1,13 @@
+{
+  "name": "cricket-arcade-workspace",
+  "version": "1.0.0",
+  "scripts": {
+    "install-all": "npm install --prefix backend",
+    "server": "npm start --prefix backend",
+    "client": "npx serve frontend",
+    "dev": "npx concurrently \"npm run server\" \"npm run client\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

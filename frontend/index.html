@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>🏏 Vibe Cricket Arcade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- ====== SPLASH SCREEN ====== -->
+<div id="splash">
+  <div class="splash-content">
+    <div class="splash-logo">🏏</div>
+    <h1 class="splash-title">VIBE CRICKET<br/><span>ARCADE</span></h1>
+    <p class="splash-sub">Comic Style • AI Bowling • Epic Sixes</p>
+    <input id="playerName" type="text" placeholder="Enter your name..." maxlength="16"/>
+    <button id="startBtn" onclick="startGame()">🚀 START MATCH</button>
+    <div class="leaderboard-preview">
+      <h3>🏆 Top Scores</h3>
+      <div id="splashLeaderboard"></div>
+      <div id="onlineCount" class="online-status">Connecting...</div>
+    </div>
+  </div>
+  <div class="splash-bg-balls"></div>
+</div>
+
+<!-- ====== MAIN GAME ====== -->
+<div id="gameScreen" class="hidden">
+
+  <!-- HUD -->
+  <div id="hud">
+    <div class="hud-block">
+      <span class="hud-label">SCORE</span>
+      <span id="hudScore" class="hud-val">0</span>
+    </div>
+    <div class="hud-block center-hud">
+      <span id="ballType" class="ball-tag">LOADING...</span>
+      <span id="speedTag" class="speed-tag">0 km/h</span>
+    </div>
+    <div class="hud-block">
+      <span class="hud-label">WICKETS</span>
+      <span id="hudWickets" class="hud-val">0/6</span>
+    </div>
+  </div>
+
+  <!-- Canvas -->
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- Reaction Bar -->
+  <div id="reactionWrap">
+    <div id="reactionLabel">TAP / SPACE to HIT!</div>
+    <div id="reactionOuter">
+      <div id="reactionBar"></div>
+      <div id="perfectZone"></div>
+    </div>
+    <div id="timingFeedback"></div>
+  </div>
+
+  <!-- Commentary Box -->
+  <div id="commentaryBox"></div>
+
+  <!-- Comic effect overlay -->
+  <div id="comicOverlay"></div>
+
+  <!-- Pause btn -->
+  <button id="pauseBtn" onclick="togglePause()">⏸</button>
+</div>
+
+<!-- ====== GAME OVER ====== -->
+<div id="gameOver" class="hidden">
+  <div class="go-content">
+    <div class="go-icon">💀</div>
+    <h2>GAME OVER!</h2>
+    <p id="goScore"></p>
+    <p id="goRank"></p>
+    <button onclick="restartGame()">🔄 PLAY AGAIN</button>
+    <button onclick="showSplash()">🏠 HOME</button>
+    <div id="goLeaderboard"></div>
+  </div>
+</div>
+
+<!-- ====== SOCKET.IO ====== -->
+<script src="/socket.io/socket.io.js"></script>
+
+<!-- ====== SCRIPTS ====== -->
+<script src="js/audio.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/bowlingAI.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/batting.js"></script>
+<script src="js/leaderboard.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

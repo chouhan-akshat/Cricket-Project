@@ -1,0 +1,28 @@
+/* animations.css */
+/* Comic burst effects */
+@keyframes burst {
+  0% { transform: scale(0); opacity: 1; }
+  70% { transform: scale(1.5); opacity: 0.8; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+.burst {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, rgba(255,255,0,0.8), transparent);
+  pointer-events: none;
+  animation: burst 0.6s forwards ease-out;
+}
+
+/* Screen flash on six */
+@keyframes flash {
+  from { background: rgba(255,255,255,0.6); }
+  to { background: transparent; }
+}
+
+.flash {
+  position: absolute;
+  inset: 0;
+  animation: flash 0.3s ease-out;
+}
