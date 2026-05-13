@@ -2,9 +2,12 @@
 
 window.Leaderboard = (function () {
   const LOCAL_KEY = 'cricket_arcade_lb';
-  const API_BASE  = window.location.port === '3001'
-    ? ''  // served from backend
-    : 'http://localhost:3001';
+  // 💡 CHANGE THIS to your deployed backend URL (e.g. 'https://your-backend.onrender.com')
+  const PROD_BACKEND_URL = ''; 
+
+  const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+    ? (window.location.port === '3001' ? '' : 'http://localhost:3001')
+    : (PROD_BACKEND_URL || window.location.origin);
 
   let useAPI = false;
   let socket = null;

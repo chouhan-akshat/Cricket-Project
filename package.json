@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "scripts": {
     "install-all": "npm install --prefix backend",
+    "start": "node backend/server.js",
     "server": "npm start --prefix backend",
     "client": "npx serve frontend",
     "dev": "npx concurrently \"npm run server\" \"npm run client\""

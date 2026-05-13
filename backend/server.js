@@ -18,8 +18,9 @@ const io = new Server(server, {
 app.use(cors());
 app.use(express.json());
 
+const path = require('path');
 // Serve frontend static files
-app.use(express.static('../frontend'));
+app.use(express.static(path.join(__dirname, '../frontend')));
 
 // API routes
 app.use('/api', scoreRoutes);
